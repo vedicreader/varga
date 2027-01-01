@@ -31,11 +31,9 @@ dependencies = [
 Repository = "https://github.com/vedicreader/varga"
 Documentation = "https://vedicreader.github.io/varga/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 varga = "varga._modidx:d"
-
-[tool.nbdev]
-
 [tool.hatch.build.targets.wheel]
 packages = ["varga"]
 
@@ -45,5 +43,14 @@ include = ["/varga", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "varga/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "varga"
+site-url = "https://vedicreader.github.io/varga"
+description = "what kind of thing a document is, and the fields it holds: cue-scored doctypes and schema-constrained extraction"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
-dev = ["ipykernel>=7.3.0", "nbdev>=3.3.4", "notebook>=7.6.1", "rishi>=0.1.2"]
+dev = ["ipykernel>=7.3.0", "fastship>=0.1.56", "notebook>=7.6.1", "rishi>=0.1.2"]
